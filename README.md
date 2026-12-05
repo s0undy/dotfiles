@@ -36,3 +36,12 @@ chsh -s /home/linuxbrew/.linuxbrew/bin/fish
 
 Set git identity in `[vars]` of `mise.toml`, or per host in an untracked `mise.local.toml`.
 `mise dotfiles status` shows drift.
+
+## Commit signing
+
+Commits and tags are signed with the SSH key `~/.ssh/id_ecdsa_p384` (set in
+`home/gitconfig.tmpl`). The key is not in this repo: copy or generate it on each
+machine, load it into the agent (`ssh-add ~/.ssh/id_ecdsa_p384`), and register
+the public key on GitHub as both an authentication key and a signing key.
+`home/ssh/allowed_signers.tmpl` lists the trusted public keys so
+`git log --show-signature` can verify locally; add each machine's key there.
