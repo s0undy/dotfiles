@@ -1,0 +1,19 @@
+[user]
+  name = {{ vars.git_name }}
+  email = {{ vars.git_email }}
+[core]
+  autocrlf = input
+  editor = nano
+  excludesfile = {{ env.HOME }}/.gitignore_global
+[merge]
+  ff = only
+[pull]
+  rebase = true
+[rebase]
+  autoStash = true
+[fetch]
+  prune = true
+[init]
+  defaultBranch = main
+[push]
+  autoSetupRemote = true

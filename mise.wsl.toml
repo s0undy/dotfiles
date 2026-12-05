@@ -1,0 +1,28 @@
+# Debian/Ubuntu under WSL2. CLI tools come from Homebrew
+# (home/linux/homebrew/brewfile); mise stays a standalone ~/.local/bin/mise.
+[vars]
+machine = "wsl"
+
+[dotfiles]
+"~/.config/mise/mise.wsl.toml" = { source = "~/.dotfiles/mise.wsl.toml", mode = "symlink" }
+"~/.config/homebrew" = { source = "~/.dotfiles/home/linux/homebrew", mode = "symlink" }
+"~/.config/fish/conf.d/10-homebrew.fish" = { source = "~/.dotfiles/home/linux/10-homebrew.fish", mode = "symlink" }
+
+# Runs after the dotfiles phase so the brewfile symlink exists on first run.
+# brew is resolved explicitly: its prefix is not on PATH until 10-homebrew.fish
+# has been laid down and a new shell started.
+[bootstrap.hooks.post-dotfiles]
+run = '''
+set -eu
+BREW="$(command -v brew || true)"
+for candidate in /home/linuxbrew/.linuxbrew/bin/brew "$HOME/.linuxbrew/bin/brew"; do
+    [ -n "$BREW" ] && break
+    [ -x "$candidate" ] && BREW="$candidate"
+done
+if [ -z "$BREW" ]; then
+    echo "brew not found - install Homebrew before bootstrapping this machine" >&2
+    exit 1
+fi
+eval "$("$BREW" shellenv sh)"
+brew bundle install --no-upgrade --file="$HOME/.config/homebrew/brewfile"
+'''

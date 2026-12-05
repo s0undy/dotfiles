@@ -1,0 +1,35 @@
+min_version = "2026.10.4"
+
+[settings]
+experimental = true
+
+# `machine` is defined only in the mise.<machine>.toml overlays (selected via
+# MISE_ENV, pinned once in ~/.config/mise/miserc.toml). Override git identity
+# per host in an untracked mise.local.toml.
+[vars]
+git_name = "s0undy"
+git_email = "antonjosefsson@hotmail.se"
+
+[dotfiles]
+# home/config mirrors ~/.config. *.tmpl files are rendered separately below.
+"~/.config" = { source = "~/.dotfiles/home/config", mode = "symlink-each", exclude = ["*.tmpl"] }
+"~/.gitconfig" = { source = "~/.dotfiles/home/gitconfig.tmpl", mode = "template" }
+"~/.gitignore_global" = { source = "~/.dotfiles/home/gitignore_global", mode = "symlink" }
+# One agent-instructions file shared by Claude Code and Codex.
+"~/.claude/CLAUDE.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md", mode = "symlink" }
+"~/.codex/AGENTS.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md", mode = "symlink" }
+# This repo's mise.toml doubles as the global mise config.
+"~/.config/mise/config.toml" = { source = "~/.dotfiles/mise.toml", mode = "symlink" }
+
+# Installs fisher and syncs ~/.config/fish/fish_plugins.
+[tasks.bootstrap]
+run = '''
+set -eu
+FISH="$(command -v fish || true)"
+[ -n "$FISH" ] || exit 0
+if "$FISH" -c 'functions -q fisher' 2>/dev/null; then
+    "$FISH" -c 'fisher update'
+else
+    "$FISH" -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update'
+fi
+'''

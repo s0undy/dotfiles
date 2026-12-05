@@ -1,0 +1,10 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+right_format = "$cmd_duration"
+
+[character]
+success_symbol = "\n[❯](bold green)"
+error_symbol = "\n[✖](bold red)"
+
+[cmd_duration]
+min_time = 500
