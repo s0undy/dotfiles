@@ -1,6 +1,15 @@
 [user]
   name = {{ vars.git_name }}
   email = {{ vars.git_email }}
+  signingKey = {{ env.HOME }}/.ssh/id_ecdsa_p384.pub
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = {{ env.HOME }}/.ssh/allowed_signers
+[commit]
+  gpgsign = true
+[tag]
+  gpgSign = true
 [core]
   autocrlf = input
   editor = nano
