@@ -21,6 +21,10 @@ These rules bias toward caution over speed; use judgment on trivial tasks.
 - Write the minimum code that solves the problem: no speculative abstractions, no unrequested configurability.
 - Touch only what the request requires. Match the existing style.
 - Remove imports, variables, and functions that your change orphaned. Leave pre-existing dead code alone; mention it instead.
+- Maximum line-length of 80 characters
+- Use tabs to indent
+- A tab is 4 spaces wide
+- Opening braces of blocks are on the same line as the definition
 
 ## Environment & Shell
 
