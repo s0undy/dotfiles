@@ -17,7 +17,9 @@ git_email = "antonjosefsson@hotmail.se"
 "~/.gitignore_global" = { source = "~/.dotfiles/home/gitignore_global", mode = "symlink" }
 "~/.ssh/config" = { source = "~/.dotfiles/home/ssh/config.tmpl", mode = "template" }
 "~/.ssh/allowed_signers" = { source = "~/.dotfiles/home/ssh/allowed_signers.tmpl", mode = "template" }
-
+# Claude Code rewrites this file when settings change via /config, so merge only
+# the keys in the source; model, plugins and the rest it writes stay per machine.
+"~/.claude/settings.json/shared" = { source = "~/.dotfiles/home/claude/settings.json", merge = true }
 # One agent-instructions file shared by Claude Code and Codex.
 "~/.claude/CLAUDE.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md", mode = "symlink" }
 "~/.codex/AGENTS.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md", mode = "symlink" }
