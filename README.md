@@ -23,6 +23,7 @@ printf 'env = ["linux"]
 auto_env = false
 ' > ~/.config/mise/miserc.toml   # or "wsl"
 mise bootstrap --yes
+chmod 600 ~/.ssh/config   # git does not track the 0600 mode
 ```
 
 The post-dotfiles hook runs `brew bundle --no-upgrade` on `~/.config/homebrew/brewfile`.

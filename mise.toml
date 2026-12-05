@@ -15,6 +15,8 @@ git_email = "antonjosefsson@hotmail.se"
 "~/.config" = { source = "~/.dotfiles/home/config", mode = "symlink-each", exclude = ["*.tmpl"] }
 "~/.gitconfig" = { source = "~/.dotfiles/home/gitconfig.tmpl", mode = "template" }
 "~/.gitignore_global" = { source = "~/.dotfiles/home/gitignore_global", mode = "symlink" }
+"~/.ssh/config" = { source = "~/.dotfiles/home/ssh/config.tmpl", mode = "template" }
+
 # One agent-instructions file shared by Claude Code and Codex.
 "~/.claude/CLAUDE.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md", mode = "symlink" }
 "~/.codex/AGENTS.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md", mode = "symlink" }

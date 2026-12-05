@@ -8,3 +8,5 @@ set -gx LANG en_US.utf-8
 fish_add_path --global "$HOME/.local/bin"
 fish_add_path --global "$HOME/.cargo/bin"
 fish_add_path --global "$HOME/.go/bin"
+
+test -S "$XDG_RUNTIME_DIR/openssh_agent"; and set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/openssh_agent"
