@@ -10,6 +10,10 @@ experimental = true
 git_name = "s0undy"
 git_email = "antonjosefsson@hotmail.se"
 
+[tools."forgejo:agentic-forges/forgejo-mcp"]
+version = "latest"
+api_url = "https://git.b4mad.industries/api/v1"
+
 [dotfiles]
 # home/config mirrors ~/.config. *.tmpl files are rendered separately below.
 "~/.config" = { source = "~/.dotfiles/home/config", mode = "symlink-each", exclude = ["*.tmpl"] }
