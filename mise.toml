@@ -34,6 +34,8 @@ api_url = "https://git.b4mad.industries/api/v1"
 [tasks.bootstrap]
 run = '''
 set -eu
+# brew's prefix is not on PATH until a new shell has started.
+PATH="$PATH:/home/linuxbrew/.linuxbrew/bin:$HOME/.linuxbrew/bin"
 FISH="$(command -v fish || true)"
 [ -n "$FISH" ] || exit 0
 if "$FISH" -c 'functions -q fisher' 2>/dev/null; then
