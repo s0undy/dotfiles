@@ -2,6 +2,7 @@ set -gx VISUAL nano
 set -gx EDITOR nano
 set -gx GOPATH $HOME/.go
 set -gx PY_COLORS true
+set -gx STALWART_URL https://mail.josefssonit.se
 status is-interactive; and set -gx GPG_TTY (tty)
 set -gx LANG en_US.utf-8
 
