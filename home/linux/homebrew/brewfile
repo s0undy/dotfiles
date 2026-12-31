@@ -17,6 +17,7 @@ brew "nano"
 brew "procs"
 brew "ripgrep"
 brew "sd"
+brew "stalwartlabs/tap/stalwart-cli", trusted: true
 brew "starship"
 brew "tmux"
 brew "viddy"
